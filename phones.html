@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rugged Phones | Sonim Technologies - Amazon Business</title>
+<style>
+:root{--dk:#131921;--dk2:#232f3e;--red:#E31937;--red-hover:#c8152f;--link:#007185;--orange:#febd69;--yellow:#ffd814;--yellow-hover:#f7ca00;--border:#d5d9d9;--text:#0f1111;--muted:#565959;--bg:#f7f7f7;--card-radius:12px;--shadow-sm:0 1px 3px rgba(0,0,0,.08);--shadow-md:0 2px 8px rgba(0,0,0,.1);--shadow-lg:0 4px 16px rgba(0,0,0,.12);--transition:all .2s ease}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Amazon Ember',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background:#fff;color:var(--text);font-size:14px;-webkit-font-smoothing:antialiased}a{text-decoration:none;color:inherit;cursor:pointer}img{display:block;max-width:100%}
+.hd{background:var(--dk);padding:8px 20px;display:flex;align-items:center;gap:14px}.hd-logo{flex-shrink:0}.hd-loc{color:#ccc;font-size:11px;flex-shrink:0}.hd-loc strong{color:#fff;font-size:13px;display:block}.hd-search{flex:1;display:flex;height:40px;border-radius:4px;overflow:hidden}.hd-search select{background:#e6e6e6;border:none;padding:0 8px;font-size:11px}.hd-search input{flex:1;border:none;padding:0 12px;font-size:15px;outline:none}.hd-search button{background:var(--orange);border:none;width:46px;cursor:pointer;display:flex;align-items:center;justify-content:center}.hd-search svg{width:20px;height:20px}.hd-r{display:flex;gap:18px;align-items:center;flex-shrink:0}.hd-r div{color:#fff;font-size:11px;line-height:1.3;white-space:nowrap}.hd-r div strong{font-size:13px;display:block}.hd-r .cart{font-size:13px;font-weight:700}.hd-r .cart span{color:#f90;font-size:18px}.hd-sub{background:var(--dk2);padding:6px 20px;display:flex;gap:18px;overflow-x:auto}.hd-sub a{color:#fff;font-size:13px;white-space:nowrap}.hd-sub a:hover{text-decoration:underline}
+.sn{background:#000;border-bottom:1px solid #222;display:flex;align-items:center;padding:0 24px;height:56px;position:sticky;top:0;z-index:100}.sn-brand{display:flex;align-items:center;gap:10px;padding-right:20px;border-right:1px solid #333;height:100%}.sn-brand svg{height:28px;width:auto}.sn-links{display:flex;gap:0;margin-left:8px;height:100%}.sn-links a{display:flex;align-items:center;padding:0 18px;font-size:14px;font-weight:500;color:#ccc;height:100%;border-bottom:3px solid transparent;transition:var(--transition)}.sn-links a:hover,.sn-links a.active{border-bottom-color:var(--red);color:#fff}
+.hero{width:100%;position:relative;overflow:hidden;height:400px;background:#000}.hero img,.hero video{width:100%;height:100%;object-fit:cover}.hero-overlay{position:absolute;inset:0;background:linear-gradient(100deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.4) 30%,transparent 55%);display:flex;align-items:center;padding-left:72px}.hero-overlay .brand{font-size:13px;font-weight:700;color:var(--red);margin-bottom:12px;letter-spacing:3px;text-transform:uppercase}.hero-overlay h1{font-size:44px;font-weight:200;color:#fff;line-height:1.08;letter-spacing:-1px;max-width:480px}.hero-overlay h1 strong{font-weight:700}.hero-overlay p{color:rgba(255,255,255,.8);font-size:15px;margin-top:14px;max-width:400px;line-height:1.5}
+.section{padding:56px 24px;max-width:1440px;margin:0 auto}.section-alt{background:var(--bg)}.section-dark{background:#111}.section-title{font-size:28px;font-weight:800;color:var(--text);margin-bottom:8px;letter-spacing:-.5px}.section-subtitle{font-size:15px;color:var(--muted);margin-bottom:36px}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.prod-card{background:#fff;border-radius:var(--card-radius);overflow:hidden;border:1px solid #eee;transition:var(--transition)}.prod-card:hover{box-shadow:var(--shadow-lg);border-color:var(--border)}.prod-card-img{aspect-ratio:1;background:#fafafa;display:flex;align-items:center;justify-content:center;padding:28px}.prod-card-img img{max-height:200px;object-fit:contain}.prod-card-info{padding:18px 20px 22px}.prod-card-info h4{font-size:16px;font-weight:700;line-height:1.3;margin-bottom:6px}.prod-card-info .desc{font-size:13px;color:var(--muted);line-height:1.45;margin-bottom:10px}.prod-card-stars{display:flex;align-items:center;gap:4px;margin-bottom:8px}.prod-card-stars .stars{color:#de7921;font-size:13px;letter-spacing:1px}.prod-card-stars .count{font-size:12px;color:var(--link)}.prod-card-price{font-size:22px;font-weight:700;margin-bottom:12px}.prod-card-price .cents{font-size:12px;vertical-align:super}.prod-card-btn{display:block;width:100%;background:var(--yellow);border:none;padding:10px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;text-align:center;transition:var(--transition)}.prod-card-btn:hover{background:var(--yellow-hover)}
+.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);background:#111}.stat{padding:36px 24px;text-align:center;border-right:1px solid rgba(255,255,255,.1)}.stat:last-child{border-right:none}.stat .num{font-size:28px;font-weight:800;color:var(--red);margin-bottom:6px}.stat p{color:rgba(255,255,255,.8);font-size:13px;line-height:1.4}
+.rps-card{text-align:center;padding:24px 12px;border-radius:var(--card-radius);border:1px solid #eee;transition:var(--transition)}.rps-card:hover{border-color:var(--red);transform:translateY(-3px);box-shadow:var(--shadow-md)}.rps-card img{transition:transform .3s ease}.rps-card:hover img{transform:scale(1.1)}
+.photo-card{border-radius:var(--card-radius);overflow:hidden;position:relative}.photo-card img{transition:transform .4s ease}.photo-card:hover img{transform:scale(1.05)}
+.compare-table{width:100%;border-collapse:collapse;border-radius:var(--card-radius);overflow:hidden;box-shadow:var(--shadow-md)}.compare-table th{background:#000;color:#fff;padding:16px 20px;text-align:left;font-size:14px;font-weight:700}.compare-table th:first-child{width:200px}.compare-table td{padding:14px 20px;font-size:13px;border-bottom:1px solid #eee}.compare-table tr:nth-child(even) td{background:#fafafa}.compare-table .check{color:var(--red);font-weight:700;font-size:16px}.compare-table .prod-header{text-align:center;font-weight:700;font-size:13px}.compare-table .prod-header img{height:80px;object-fit:contain;margin:0 auto 8px}
+.cta-banner{background:linear-gradient(135deg,var(--red) 0%,#a01028 100%);padding:56px 24px;text-align:center}.cta-banner h2{color:#fff;font-size:32px;font-weight:800;margin-bottom:10px}.cta-banner p{color:rgba(255,255,255,.9);font-size:16px;margin-bottom:24px;max-width:600px;margin-left:auto;margin-right:auto}.cta-banner a{display:inline-block;background:#fff;color:var(--red);font-size:15px;font-weight:700;padding:14px 40px;border-radius:4px;transition:var(--transition);text-transform:uppercase;letter-spacing:.5px}.cta-banner a:hover{background:#f0f0f0}
+.ft{background:#111;color:#ddd;padding:40px 24px}.ft-inner{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}.ft h4{color:#fff;font-size:15px;margin-bottom:14px}.ft a{display:block;font-size:13px;color:#ddd;margin-bottom:8px;transition:var(--transition)}.ft a:hover{color:var(--red)}.ft-bottom{background:#000;padding:20px;text-align:center}.ft-bottom p{color:#666;font-size:12px}
+.split-banner{display:grid;grid-template-columns:1fr 1fr;gap:16px}.split-card{border-radius:var(--card-radius);overflow:hidden;position:relative;min-height:280px}.split-card img{width:100%;height:100%;object-fit:cover}.split-card-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;background:linear-gradient(transparent 35%,rgba(0,0,0,.8))}.split-card-overlay h4{color:#fff;font-size:22px;font-weight:700;margin-bottom:6px}.split-card-overlay p{color:rgba(255,255,255,.8);font-size:13px;line-height:1.4;margin-bottom:14px}.split-card-overlay .btn-sm{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:8px 20px;border-radius:4px;text-transform:uppercase;letter-spacing:.5px;transition:var(--transition);width:fit-content}.split-card-overlay .btn-sm:hover{background:var(--red-hover)}
+.carrier-strip{background:#fff;padding:48px 24px;border-top:1px solid #eee;border-bottom:1px solid #eee}.carrier-strip-inner{max-width:1440px;margin:0 auto;text-align:center}.carrier-strip h2{font-size:22px;font-weight:800;margin-bottom:8px}.carrier-strip p{font-size:14px;color:var(--muted);margin-bottom:32px}.carrier-logos{display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap}.carrier-logos img{height:36px;object-fit:contain;opacity:.7;transition:var(--transition);filter:grayscale(100%)}.carrier-logos img:hover{opacity:1;filter:none}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="hd-logo"><b style="color:#00a8e1;font-size:24px;font-style:italic;">business</b><small style="color:#f90;font-size:15px;font-weight:700;font-style:italic;display:block;margin-top:-4px;">prime</small></div>
+  <div class="hd-loc" style="display:flex;align-items:center;gap:6px;"><span style="font-size:16px;">&#9678;</span><div>Delivering to Palatine 60074<br><strong>Update location</strong></div></div>
+  <div class="hd-search"><select><option>All</option></select><input placeholder="Search Amazon Business"><button style="background:#3665f3;border-radius:0 4px 4px 0;"><svg viewBox="0 0 24 24" fill="#fff"><path d="M10 2a8 8 0 015.29 13.71l4.5 4.5-1.42 1.42-4.5-4.5A8 8 0 1110 2zm0 2a6 6 0 100 12 6 6 0 000-12z"/></svg></button></div>
+  <div class="hd-r"><div style="display:flex;align-items:center;gap:4px;"><span style="font-size:14px;">EN</span></div><div style="display:flex;align-items:center;gap:6px;"><div>Hello, sign in<strong>Account &amp; Lists &#9662;</strong></div></div><div>Returns<strong>&amp; Orders</strong></div><div class="cart"><span style="color:#f90;">3</span> Cart</div></div>
+</header>
+<div class="hd-sub"><a href="#">&#9776; All</a><a href="#">Get the app &#9662;</a><a href="#">Business Essentials</a><a href="#">Same-Day Delivery</a><a href="#">Tax Supplies</a><a href="#">Climate Pledge Friendly</a><a href="#">Buy Again</a><a href="#" style="margin-left:auto;">Get same-day delivery</a><a href="#">Lists &#9662;</a><a href="#" style="color:#f90;font-weight:700;">Business Prime &#9662;</a></div>
+
+<nav class="sn">
+  <a class="sn-brand" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" width="99" height="34" viewBox="0 0 99 34" fill="none"><g clip-path="url(#sl)"><path d="M2.669 27.23C4.056 28.769 6.347 29.966 8.379 29.966c2.251 0 3.607-1.311 3.607-2.354 0-1.233-.947-1.884-2.37-2.157l-2.219-.425C2.294 24.071.866 22.374.866 19.714c0-3.164 2.59-6.095 7.13-6.095 2.52 0 4.741.774 7.218 2.586l-2.222 2.812c-1.91-1.658-3.603-2.08-4.879-2.08-1.688 0-3.348.846-3.348 2.352 0 1.118.872 1.691 2.373 1.968l3.945.77c3.223.613 4.803 2.197 4.803 4.972 0 2.74-2.177 6.286-7.696 6.286-3.08 0-5.707-1.118-8.19-3.281l2.669-2.773z" fill="#fff"/><path fill-rule="evenodd" clip-rule="evenodd" d="M22.066 23.451c0-3.358 2.413-6.054 5.742-6.054 3.32 0 5.732 2.696 5.732 6.054 0 3.352-2.412 6.054-5.732 6.054-3.329 0-5.742-2.702-5.742-6.054zm-4.017 0c0 4.938 3.587 9.833 9.759 9.833 6.17 0 9.754-4.895 9.754-9.833 0-4.935-3.585-9.833-9.754-9.833-6.172 0-9.76 4.898-9.76 9.833z" fill="#fff"/><rect x="60" y="14.119" width="4.013" height="18.661" fill="#fff"/><path d="M67.741 21.104c0-4.745 3.16-7.485 6.818-7.485 2.815 0 4.861 1.351 5.594 3.317h.073c.733-1.966 2.777-3.317 5.584-3.317 3.666 0 6.831 2.74 6.831 7.485v11.676h-4.01V21.138c0-2.235-1.43-3.512-3.086-3.512-1.929 0-3.355 1.163-3.355 4.051v11.103h-4.017V21.677c0-2.888-1.424-4.051-3.355-4.051-1.66 0-3.077 1.276-3.077 3.512v11.642h-4.01V21.104z" fill="#fff"/><path d="M70.671 2.178C69.555 1.538 66.402 0 62.027 0 56.82 0 53.715 2.028 53.385 2.257l1.113 2.1c.346-.218 3.195-1.935 7.539-1.935 3.699 0 6.511 1.356 7.502 1.9l1.133-2.144z" fill="#fff"/><path d="M68.17 5.822c-.749-.485-2.766-1.537-6.147-1.537-3.687 0-5.645 1.191-6.178 1.571l1.148 2.163c.348-.255 2.021-1.348 5.03-1.348 2.703 0 4.392.947 4.986 1.343L68.17 5.822z" fill="#fff"/><path d="M65.698 9.487c-.553-.328-1.887-.958-3.675-.958-1.97 0-3.307.73-3.713.986l1.158 2.207c.154-.08 1.256-.712 2.62-.712 1.14 0 2.103.45 2.464.645l1.146-2.168z" fill="#fff"/><path d="M48.147 13.57c-3.663.021-8.144 2.428-8.102 7.963v11.2h4.011V21.572c.031-2.821 2.438-3.99 4.091-3.99 1.66 0 3.968.81 4.125 3.99v11.162h4.007V21.534c-.102-5.751-4.464-7.942-8.132-7.964z" fill="#fff"/></g><defs><clipPath id="sl"><rect width="99" height="33.285" fill="#fff"/></clipPath></defs></svg></a>
+  <div class="sn-links"><a href="index.html">Home</a><a href="phones.html" class="active">Phones</a><a href="hotspots.html">Hotspots</a><a href="accessories.html">Accessories</a></div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <video autoplay muted loop playsinline poster="assets/lifestyle/phoneslanding_heronew.jpg" style="width:100%;height:100%;object-fit:cover;">
+    <source src="https://servd-sonim-tech.b-cdn.net/production/products/xppro_web_banner_1080p.webm" type="video/webm">
+    <source src="https://servd-sonim-tech.b-cdn.net/production/products/xppro_web_banner_1080p.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"><div>
+    <div class="brand">Rugged Phones</div>
+    <h1>Smart, Rugged, and <strong>Ready for Anything</strong></h1>
+    <p>Ultra-rugged mobile phones built to endure extreme conditions and reliably power your workforce.</p>
+  </div></div>
+</section>
+
+<!-- ══ STATS ══ -->
+<div class="stats-bar">
+  <div class="stat"><div class="num">9</div><p>Ultra-rugged phone models</p></div>
+  <div class="stat"><div class="num">5G</div><p>Next-gen connectivity on flagship devices</p></div>
+  <div class="stat"><div class="num">IP68/69K</div><p>Waterproof, dustproof, spray resistant</p></div>
+  <div class="stat"><div class="num">3-Year</div><p>Comprehensive SonimCare warranty</p></div>
+</div>
+
+<!-- ══ PRODUCTS ══ -->
+<div class="section">
+  <h2 class="section-title">Explore Our Full Line of Ultra-Rugged Mobile Phones</h2>
+  <p class="section-subtitle">9 devices engineered for the world's toughest work environments</p>
+  <div class="prod-grid">
+    <div class="prod-card"><div class="prod-card-img"><img src="assets/phones/XP-Pro-Thermal-Front-ThermalScreen-1.png" alt="XP Pro Thermal"></div><div class="prod-card-info"><h4>Sonim XP Pro Thermal</h4><p class="desc">Cutting-edge FLIR thermal imaging technology, perfectly paired with a legacy of ultra-rugged 5G performance.</p><div class="prod-card-stars"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="count">87</span></div><div class="prod-card-price">$1,299<span class="cents">99</span></div><button class="prod-card-btn">Add to Cart</button></div></div>
+    <div class="prod-card"><div class="prod-card-img"><img src="assets/phones/XP-Pro_E_GEN-Front.png" alt="XP Pro"></div><div class="prod-card-info"><h4>Sonim XP Pro</h4><p class="desc">The next generation ultra-rugged 5G smartphone. Streamlined design meets outsized toughness.</p><div class="prod-card-stars"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="count">214</span></div><div class="prod-card-price">$999<span class="cents">99</span></div><button class="prod-card-btn">Add to Cart</button></div></div>
+    <div class="prod-card"><div class="prod-card-img"><img src="assets/phones/XP-Pro_E_GEN-Front.png" alt="XP Pro E"></div><div class="prod-card-info"><h4>Sonim XP Pro E</h4><p class="desc">Ultra-rugged 5G smartphone for UK, EU, Middle East, and South Africa markets.</p><div class="prod-card-stars"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="count">156</span></div><div class="prod-card-price">$949<span class="cents">99</span></div><button class="prod-card-btn">Add to Cart</button></div></div>
+    <div class="prod-card"><div class="prod-card-img"><img src="assets/phones/Sonim-XP10_Front_web.png" alt="XP10"></div><div class="prod-card-info"><h4>Sonim XP10</h4><p class="desc">Where 5G performance meets ultra-rugged design. Larger screen with easy push-to-talk.</p><div class="prod-card-stars"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="count">1,247</span></div><div class="prod-card-price">$699<span class="cents">99</span></div><button class="prod-card-btn">Add to Cart</button></div></div>
+    <div class="prod-card"><div class="prod-card-img"><img src="assets/phones/Sonim_XP10_VZW_Front-v2_web.png" alt="XP10 Verizon"></div><div class="prod-card-info"><h4>Sonim XP10 for Verizon</h4><p class="desc">Built smart, built strong to work through any workday on Verizon's 5G network.</p><div class="prod-card-stars"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="count">892</span></div><div class="prod-card-price">$699<span class="cents">99</span></div><button class="prod-card-btn">Add to Cart</button></div></div>
+    <div class="prod-card"><div class="prod-card-img"><img src="assets/phones/Sonim-XP5plus_product.png" alt="XP5plus"></div><div class="prod-card-info"><h4>Sonim XP5plus</h4><p class="desc">Push-to-talk, pushed to the extreme. Instant two-way radio-like connectivity at a single touch.</p><div class="prod-card-stars"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="count">892</span></div><div class="prod-card-price">$349<span class="cents">99</span></div><button class="prod-card-btn">Add to Cart</button></div></div>
+    <div class="prod-card"><div class="prod-card-img"><img src="assets/phones/XP3plus5G_T-Mobile-FrontClosed_with-Camera.png" alt="XP3plus 5G"></div><div class="prod-card-info"><h4>Sonim XP3plus 5G</h4><p class="desc">Rugged, durable, ready for anything. 5G performance with more bands and a stronger battery.</p><div class="prod-card-stars"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="count">567</span></div><div class="prod-card-price">$249<span class="cents">99</span></div><button class="prod-card-btn">Add to Cart</button></div></div>
+    <div class="prod-card"><div class="prod-card-img"><img src="assets/phones/XP3plus_Product.png" alt="XP3plus"></div><div class="prod-card-info"><h4>Sonim XP3plus</h4><p class="desc">Ultra-rugged, ultra-simple flip phone with one-touch emergency and programmable buttons.</p><div class="prod-card-stars"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="count">445</span></div><div class="prod-card-price">$199<span class="cents">99</span></div><button class="prod-card-btn">Add to Cart</button></div></div>
+    <div class="prod-card"><div class="prod-card-img"><img src="assets/phones/XP100.png" alt="XP100"></div><div class="prod-card-info"><h4>Sonim XP100</h4><p class="desc">Rugged design, mighty performance, incredibly simple. Tough enough for every demand.</p><div class="prod-card-stars"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="count">445</span></div><div class="prod-card-price">$149<span class="cents">99</span></div><button class="prod-card-btn">Add to Cart</button></div></div>
+  </div>
+</div>
+
+<!-- ══ LIFESTYLE SPLIT ══ -->
+<div class="section" style="padding-top:0;">
+  <div class="split-banner">
+    <div class="split-card">
+      <img src="assets/lifestyle/professionals.jpg" alt="Professionals using Sonim">
+      <div class="split-card-overlay"><h4>Built for Professionals</h4><p>Trusted by public safety, construction, energy, and logistics teams worldwide.</p><a href="index.html" class="btn-sm">See Industries</a></div>
+    </div>
+    <div class="split-card">
+      <img src="assets/lifestyle/trailblazers.jpg" alt="Trailblazers">
+      <div class="split-card-overlay"><h4>Designed for Trailblazers</h4><p>From remote job sites to urban infrastructure, Sonim keeps you connected.</p><a href="index.html" class="btn-sm">Learn More</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ RPS STANDARDS ══ -->
+<div class="section-alt">
+  <div class="section">
+    <h2 class="section-title" style="text-align:center;">Rugged Performance Standards</h2>
+    <p class="section-subtitle" style="text-align:center;">Every Sonim phone is tested against 12 benchmarks of endurance</p>
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:16px;">
+      <div class="rps-card"><img src="assets/lifestyle/Sonim_Iconography_RPS-Drop_2024-10-04-031038_btaf.svg" alt="Drop" style="height:40px;margin:0 auto 10px;"><div style="font-size:12px;font-weight:700;">Drop Proof</div></div>
+      <div class="rps-card"><img src="assets/lifestyle/Sonim_Iconography_RPS-Waterproof_2024-10-04-031147_xcan.svg" alt="Water" style="height:40px;margin:0 auto 10px;"><div style="font-size:12px;font-weight:700;">Waterproof</div></div>
+      <div class="rps-card"><img src="assets/lifestyle/Sonim_Iconography_RPS-Dustproof.svg" alt="Dust" style="height:40px;margin:0 auto 10px;"><div style="font-size:12px;font-weight:700;">Dustproof</div></div>
+      <div class="rps-card"><img src="assets/lifestyle/Sonim_Iconography_RPS-Shock.svg" alt="Shock" style="height:40px;margin:0 auto 10px;"><div style="font-size:12px;font-weight:700;">Shock Resistant</div></div>
+      <div class="rps-card"><img src="assets/lifestyle/Sonim_Iconography_RPS-Temp_2024-10-04-031140_ocqr.svg" alt="Temp" style="height:40px;margin:0 auto 10px;"><div style="font-size:12px;font-weight:700;">Extreme Temps</div></div>
+      <div class="rps-card"><img src="assets/lifestyle/Sonim_Iconography_RPS-Glove.svg" alt="Glove" style="height:40px;margin:0 auto 10px;"><div style="font-size:12px;font-weight:700;">Glove Friendly</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ COMPARISON TABLE ══ -->
+<div class="section">
+  <h2 class="section-title">Compare Phones</h2>
+  <p class="section-subtitle">Find the right Sonim device for your workforce</p>
+  <table class="compare-table">
+    <thead><tr><th></th><th class="prod-header"><img src="assets/phones/XP-Pro-Thermal-Front-ThermalScreen-1.png" alt="">XP Pro Thermal</th><th class="prod-header"><img src="assets/phones/XP-Pro_E_GEN-Front.png" alt="">XP Pro</th><th class="prod-header"><img src="assets/phones/Sonim-XP10_Front_web.png" alt="">XP10</th><th class="prod-header"><img src="assets/phones/Sonim-XP5plus_product.png" alt="">XP5plus</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Network</strong></td><td>5G</td><td>5G</td><td>5G</td><td>4G LTE</td></tr>
+      <tr><td><strong>Display</strong></td><td>6.0" FHD+</td><td>6.0" FHD+</td><td>6.0" FHD+</td><td>2.8"</td></tr>
+      <tr><td><strong>FLIR Thermal</strong></td><td class="check">&#10003;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+      <tr><td><strong>Push-to-Talk</strong></td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td></tr>
+      <tr><td><strong>IP Rating</strong></td><td>IP68/IP69K</td><td>IP68/IP69K</td><td>IP68</td><td>IP68</td></tr>
+      <tr><td><strong>MIL-STD-810H</strong></td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td></tr>
+      <tr><td><strong>Battery</strong></td><td>4,500 mAh</td><td>4,500 mAh</td><td>4,500 mAh</td><td>3,000 mAh</td></tr>
+      <tr><td><strong>Price</strong></td><td><strong>$1,299.99</strong></td><td><strong>$999.99</strong></td><td><strong>$699.99</strong></td><td><strong>$349.99</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ══ LIFESTYLE PHOTO GRID ══ -->
+<div class="section-alt">
+  <div class="section">
+    <h2 class="section-title">Sonim Phones in Action</h2>
+    <p class="section-subtitle">Trusted by the world's toughest industries</p>
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;margin-bottom:16px;">
+      <div class="photo-card" style="min-height:280px;"><img src="assets/lifestyle/workers.jpg" alt="Workers" style="width:100%;height:100%;object-fit:cover;"><div style="position:absolute;bottom:0;left:0;right:0;padding:24px;background:linear-gradient(transparent,rgba(0,0,0,.7));"><h4 style="color:#fff;font-size:18px;font-weight:700;">Field Operations</h4></div></div>
+      <div class="photo-card"><img src="assets/lifestyle/business.jpg" alt="Business" style="width:100%;height:100%;object-fit:cover;"><div style="position:absolute;bottom:0;left:0;right:0;padding:20px;background:linear-gradient(transparent,rgba(0,0,0,.7));"><h4 style="color:#fff;font-size:15px;font-weight:700;">Enterprise</h4></div></div>
+      <div class="photo-card"><img src="assets/lifestyle/performance.jpg" alt="Performance" style="width:100%;height:100%;object-fit:cover;"><div style="position:absolute;bottom:0;left:0;right:0;padding:20px;background:linear-gradient(transparent,rgba(0,0,0,.7));"><h4 style="color:#fff;font-size:15px;font-weight:700;">Performance</h4></div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="photo-card" style="min-height:220px;"><img src="assets/lifestyle/Collage4.jpg" alt="Collage" style="width:100%;height:100%;object-fit:cover;"><div style="position:absolute;bottom:0;left:0;right:0;padding:24px;background:linear-gradient(transparent,rgba(0,0,0,.7));"><h4 style="color:#fff;font-size:18px;font-weight:700;">Built to Last</h4></div></div>
+      <div class="photo-card" style="min-height:220px;"><img src="assets/lifestyle/carrier.jpg" alt="Carrier partners" style="width:100%;height:100%;object-fit:cover;"><div style="position:absolute;bottom:0;left:0;right:0;padding:24px;background:linear-gradient(transparent,rgba(0,0,0,.7));"><h4 style="color:#fff;font-size:18px;font-weight:700;">Carrier Certified</h4></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CARRIER PARTNERS ══ -->
+<div class="carrier-strip">
+  <div class="carrier-strip-inner">
+    <h2>Available on Major Carrier Networks</h2>
+    <p>Sonim phones are certified across all major U.S. and international carriers</p>
+    <div class="carrier-logos">
+      <img src="assets/lifestyle/ATT_black.png" alt="AT&amp;T">
+      <img src="assets/lifestyle/Firstnet_logo_black.png" alt="FirstNet">
+      <img src="assets/lifestyle/Sonim_Carrier_Icons_4-02.svg" alt="T-Mobile">
+      <img src="assets/lifestyle/Sonim_Carrier_Icons_4-01.svg" alt="Verizon">
+      <img src="assets/lifestyle/Sonim_Carrier_Icons_4-03.svg" alt="Carrier">
+      <img src="assets/lifestyle/Sonim_Carrier_Icons_4-05.svg" alt="Carrier">
+      <img src="assets/lifestyle/Sonim_Carrier_Icons_4-10.svg" alt="Carrier">
+    </div>
+  </div>
+</div>
+
+<!-- ══ CTA ══ -->
+<div class="cta-banner">
+  <h2>Ready to Equip Your Workforce?</h2>
+  <p>Enterprise pricing, quantity discounts, and bulk ordering available exclusively for business customers.</p>
+  <a href="#">Contact Sonim for Business</a>
+</div>
+
+<footer class="ft"><div class="ft-inner">
+  <div><h4>Sonim Technologies</h4><a href="#">About Sonim</a><a href="#">Enterprise Solutions</a><a href="#">Partner Program</a><a href="#">News</a></div>
+  <div><h4>Product Categories</h4><a href="phones.html">Rugged Phones</a><a href="hotspots.html">Mobile Hotspots</a><a href="accessories.html">Accessories</a></div>
+  <div><h4>Industries</h4><a href="#">Public Safety</a><a href="#">Construction</a><a href="#">Energy &amp; Utilities</a><a href="#">Transportation</a><a href="#">Healthcare</a></div>
+  <div><h4>Support</h4><a href="#">Business Support</a><a href="#">SonimCare Warranty</a><a href="#">Contact Sales</a><a href="#">Returns &amp; Exchanges</a></div>
+</div></footer>
+<div class="ft-bottom"><p>&copy; 2026 Sonim Technologies, Inc. All rights reserved.</p></div>
+</body>
+</html>

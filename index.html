@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sonim Technologies | Amazon Business Storefront</title>
+<style>
+:root {
+  --dk: #131921;
+  --dk2: #232f3e;
+  --red: #E31937;
+  --red-hover: #c8152f;
+  --red-dark: #a01028;
+  --link: #007185;
+  --link-hover: #c7511f;
+  --orange: #febd69;
+  --yellow: #ffd814;
+  --yellow-hover: #f7ca00;
+  --border: #d5d9d9;
+  --text: #0f1111;
+  --muted: #565959;
+  --bg: #f7f7f7;
+  --card-radius: 12px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.08);
+  --shadow-md: 0 2px 8px rgba(0,0,0,.1);
+  --shadow-lg: 0 4px 16px rgba(0,0,0,.12);
+  --transition: all .2s ease;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Amazon Ember', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; background: #fff; color: var(--text); font-size: 14px; -webkit-font-smoothing: antialiased; }
+a { text-decoration: none; color: inherit; cursor: pointer; }
+img { display: block; max-width: 100%; }
+
+/* ── AMAZON HEADER ── */
+.hd { background: var(--dk); padding: 8px 20px; display: flex; align-items: center; gap: 14px; }
+.hd-logo { flex-shrink: 0; }
+.hd-loc { color: #ccc; font-size: 11px; flex-shrink: 0; }
+.hd-loc strong { color: #fff; font-size: 13px; display: block; }
+.hd-search { flex: 1; display: flex; height: 40px; border-radius: 4px; overflow: hidden; }
+.hd-search select { background: #e6e6e6; border: none; padding: 0 8px; font-size: 11px; }
+.hd-search input { flex: 1; border: none; padding: 0 12px; font-size: 15px; outline: none; }
+.hd-search button { background: var(--orange); border: none; width: 46px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.hd-search svg { width: 20px; height: 20px; }
+.hd-r { display: flex; gap: 18px; align-items: center; flex-shrink: 0; }
+.hd-r div { color: #fff; font-size: 11px; line-height: 1.3; white-space: nowrap; }
+.hd-r div strong { font-size: 13px; display: block; }
+.hd-r .cart { font-size: 13px; font-weight: 700; }
+.hd-r .cart span { color: #f90; font-size: 18px; }
+.hd-sub { background: var(--dk2); padding: 6px 20px; display: flex; gap: 18px; overflow-x: auto; }
+.hd-sub a { color: #fff; font-size: 13px; white-space: nowrap; }
+.hd-sub a:hover { text-decoration: underline; }
+
+/* ── STORE NAV ── */
+.sn { background: #000; border-bottom: 1px solid #222; display: flex; align-items: center; padding: 0 24px; height: 56px; position: sticky; top: 0; z-index: 100; }
+.sn-brand { display: flex; align-items: center; gap: 10px; padding-right: 20px; border-right: 1px solid #333; height: 100%; }
+.sn-brand svg { height: 28px; width: auto; }
+.sn-links { display: flex; gap: 0; margin-left: 8px; height: 100%; }
+.sn-links a { display: flex; align-items: center; padding: 0 18px; font-size: 14px; font-weight: 500; color: #ccc; height: 100%; border-bottom: 3px solid transparent; transition: var(--transition); }
+.sn-links a:hover, .sn-links a.active { border-bottom-color: var(--red); color: #fff; }
+
+/* ── HERO ── */
+.hero { width: 100%; position: relative; overflow: hidden; height: 480px; background: #000; }
+.hero img { width: 100%; height: 100%; object-fit: cover; }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.45) 30%, transparent 55%); display: flex; align-items: center; padding-left: 72px; }
+.hero-overlay .brand { font-size: 13px; font-weight: 700; color: var(--red); margin-bottom: 14px; letter-spacing: 3px; text-transform: uppercase; }
+.hero-overlay h1 { font-size: 52px; font-weight: 200; color: #fff; line-height: 1.06; letter-spacing: -1px; max-width: 520px; }
+.hero-overlay h1 strong { font-weight: 700; }
+.hero-overlay p { color: rgba(255,255,255,.8); font-size: 16px; margin-top: 16px; max-width: 440px; line-height: 1.55; }
+.hero-overlay .hero-btn { display: inline-block; margin-top: 24px; background: var(--red); color: #fff; font-size: 14px; font-weight: 700; padding: 14px 36px; border-radius: 4px; transition: var(--transition); text-transform: uppercase; letter-spacing: .5px; }
+.hero-overlay .hero-btn:hover { background: var(--red-hover); transform: translateY(-1px); }
+
+/* ── SECTIONS ── */
+.section { padding: 56px 24px; max-width: 1440px; margin: 0 auto; }
+.section-alt { background: var(--bg); }
+.section-dark { background: #111; }
+.section-title { font-size: 28px; font-weight: 800; color: var(--text); margin-bottom: 8px; letter-spacing: -.5px; }
+.section-title-light { color: #fff; }
+.section-subtitle { font-size: 15px; color: var(--muted); margin-bottom: 36px; font-weight: 400; }
+.section-subtitle-light { color: rgba(255,255,255,.65); }
+
+/* ── STATS BAR ── */
+.stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; background: #111; }
+.stat { padding: 40px 24px; text-align: center; border-right: 1px solid rgba(255,255,255,.1); }
+.stat:last-child { border-right: none; }
+.stat .num { font-size: 34px; font-weight: 800; color: var(--red); margin-bottom: 8px; }
+.stat p { color: rgba(255,255,255,.8); font-size: 13px; line-height: 1.45; }
+
+/* ── CATEGORY GRID ── */
+.cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.cat-card { background: #fff; border-radius: var(--card-radius); overflow: hidden; box-shadow: var(--shadow-sm); transition: var(--transition); cursor: pointer; border: 2px solid transparent; }
+.cat-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); border-color: var(--red); }
+.cat-card-img { aspect-ratio: 4/3; background: #f4f4f4; display: flex; align-items: center; justify-content: center; padding: 32px; }
+.cat-card-img img { max-height: 180px; object-fit: contain; }
+.cat-card-info { padding: 20px; border-top: 1px solid #f0f0f0; }
+.cat-card-info h3 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+.cat-card-info p { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.cat-card-info .cat-link { color: var(--red); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+
+/* ── WHAT'S NEW ── */
+.wn-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.wn-card { background: #f4f4f4; border-radius: var(--card-radius); padding: 32px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; transition: var(--transition); border: 2px solid transparent; }
+.wn-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); border-color: var(--red); }
+.wn-badge { position: absolute; top: 16px; right: 16px; background: var(--red); color: #fff; font-size: 10px; font-weight: 700; text-transform: uppercase; padding: 4px 14px; border-radius: 20px; letter-spacing: .8px; }
+.wn-card img { height: 180px; object-fit: contain; margin-bottom: 16px; }
+.wn-card h4 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+.wn-card p { font-size: 13px; color: var(--muted); line-height: 1.5; max-width: 280px; }
+.wn-card .wn-price { font-size: 20px; font-weight: 700; margin-top: 12px; color: var(--text); }
+.wn-card .wn-btn { display: inline-block; margin-top: 12px; background: var(--yellow); color: var(--text); font-size: 12px; font-weight: 700; padding: 8px 24px; border-radius: 20px; transition: var(--transition); }
+.wn-card .wn-btn:hover { background: var(--yellow-hover); }
+
+/* ── SHOP BY INDUSTRY ── */
+.interest-row { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; margin-bottom: 32px; align-items: stretch; }
+.interest-row.reverse { grid-template-columns: 1fr 1.2fr; }
+.interest-row.reverse .interest-hero { order: 2; }
+.interest-row.reverse .interest-products { order: 1; }
+.interest-hero { border-radius: var(--card-radius); overflow: hidden; position: relative; min-height: 340px; }
+.interest-hero img { width: 100%; height: 100%; object-fit: cover; }
+.interest-hero-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 28px 24px; background: linear-gradient(transparent, rgba(0,0,0,.75)); }
+.interest-hero-overlay h3 { color: #fff; font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+.interest-hero-overlay p { color: rgba(255,255,255,.85); font-size: 13px; }
+.interest-products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.interest-prod-card { background: #fff; border-radius: var(--card-radius); padding: 20px 12px 14px; display: flex; flex-direction: column; align-items: center; box-shadow: var(--shadow-sm); transition: var(--transition); border: 1px solid #eee; }
+.interest-prod-card:hover { box-shadow: var(--shadow-md); border-color: var(--red); }
+.interest-prod-card img { height: 100px; object-fit: contain; margin-bottom: 10px; }
+.interest-prod-card span { font-size: 12px; font-weight: 600; text-align: center; line-height: 1.3; }
+
+/* ── FULL-WIDTH BANNER ── */
+.fw-banner { position: relative; overflow: hidden; }
+.fw-banner img { width: 100%; display: block; height: 340px; object-fit: cover; }
+.fw-banner-overlay { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 72px; background: linear-gradient(90deg, rgba(0,0,0,.75) 0%, rgba(0,0,0,.35) 40%, transparent 65%); }
+.fw-banner-overlay h3 { color: #fff; font-size: 30px; font-weight: 700; line-height: 1.2; max-width: 420px; }
+.fw-banner-overlay p { color: rgba(255,255,255,.85); font-size: 14px; margin-top: 10px; max-width: 380px; line-height: 1.5; }
+.fw-banner-overlay .btn { display: inline-block; margin-top: 18px; background: var(--red); color: #fff; font-size: 13px; font-weight: 700; padding: 11px 30px; border-radius: 4px; transition: var(--transition); text-transform: uppercase; letter-spacing: .5px; }
+.fw-banner-overlay .btn:hover { background: var(--red-hover); }
+
+/* ── SPLIT BANNER ── */
+.split-banner { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.split-card { border-radius: var(--card-radius); overflow: hidden; position: relative; min-height: 280px; background: #111; }
+.split-card img { width: 100%; height: 100%; object-fit: cover; }
+.split-card-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 28px; background: linear-gradient(transparent 35%, rgba(0,0,0,.8)); }
+.split-card-overlay h4 { color: #fff; font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+.split-card-overlay p { color: rgba(255,255,255,.8); font-size: 13px; line-height: 1.4; margin-bottom: 14px; }
+.split-card-overlay .btn-sm { display: inline-block; background: var(--red); color: #fff; font-size: 12px; font-weight: 700; padding: 8px 20px; border-radius: 4px; text-transform: uppercase; letter-spacing: .5px; transition: var(--transition); width: fit-content; }
+.split-card-overlay .btn-sm:hover { background: var(--red-hover); }
+
+/* ── PRODUCT CARDS GRID ── */
+.prod-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.prod-card { background: #fff; border-radius: var(--card-radius); overflow: hidden; border: 1px solid #eee; transition: var(--transition); }
+.prod-card:hover { box-shadow: var(--shadow-lg); border-color: var(--border); }
+.prod-card-img { aspect-ratio: 1; background: #fafafa; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.prod-card-img img { max-height: 140px; object-fit: contain; }
+.prod-card-info { padding: 14px 16px 18px; }
+.prod-card-info h4 { font-size: 14px; font-weight: 600; line-height: 1.35; margin-bottom: 6px; color: var(--text); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.prod-card-stars { display: flex; align-items: center; gap: 4px; margin-bottom: 6px; }
+.prod-card-stars .stars { color: #de7921; font-size: 13px; letter-spacing: 1px; }
+.prod-card-stars .count { font-size: 12px; color: var(--link); }
+.prod-card-price { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+.prod-card-price .cents { font-size: 12px; vertical-align: super; }
+.prod-card-btn { display: block; width: 100%; background: var(--yellow); border: none; padding: 8px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; text-align: center; transition: var(--transition); }
+.prod-card-btn:hover { background: var(--yellow-hover); }
+
+/* ── CARRIER PARTNERS ── */
+.carrier-strip { background: #fff; padding: 48px 24px; }
+.carrier-strip-inner { max-width: 1440px; margin: 0 auto; text-align: center; }
+.carrier-strip h2 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+.carrier-strip p { font-size: 14px; color: var(--muted); margin-bottom: 32px; }
+.carrier-logos { display: flex; align-items: center; justify-content: center; gap: 48px; flex-wrap: wrap; }
+.carrier-logos img { height: 40px; object-fit: contain; opacity: .7; transition: var(--transition); filter: grayscale(100%); }
+.carrier-logos img:hover { opacity: 1; filter: none; }
+
+/* ── VALUE PROPS ── */
+.val-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.val-card { text-align: center; padding: 32px 20px; border-radius: var(--card-radius); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); transition: var(--transition); }
+.val-card:hover { background: rgba(255,255,255,.1); border-color: var(--red); transform: translateY(-2px); }
+.val-card .icon { font-size: 40px; margin-bottom: 16px; }
+.val-card h4 { color: #fff; font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.val-card p { color: rgba(255,255,255,.65); font-size: 13px; line-height: 1.5; }
+
+/* ── TRIO BANNER ── */
+.trio-banner { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; }
+.trio-card { border-radius: var(--card-radius); overflow: hidden; position: relative; min-height: 300px; }
+.trio-card img { width: 100%; height: 100%; object-fit: cover; }
+.trio-card-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; background: linear-gradient(transparent 45%, rgba(0,0,0,.75)); }
+.trio-card-overlay h4 { color: #fff; font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+.trio-card-overlay p { color: rgba(255,255,255,.8); font-size: 12px; }
+
+/* ── TESTIMONIAL ── */
+.testimonial-strip { background: linear-gradient(135deg, #0a0a0a 0%, #1c1c1c 100%); padding: 64px 24px; }
+.testimonial-inner { max-width: 800px; margin: 0 auto; text-align: center; }
+.testimonial-inner .quote { font-size: 22px; font-weight: 300; color: #fff; line-height: 1.5; font-style: italic; margin-bottom: 20px; }
+.testimonial-inner .quote::before { content: "\201C"; font-size: 48px; color: var(--red); display: block; margin-bottom: -10px; }
+.testimonial-inner .attr { color: rgba(255,255,255,.5); font-size: 14px; }
+.testimonial-inner .attr strong { color: rgba(255,255,255,.8); }
+
+/* ── COMPARISON TABLE ── */
+.compare-table { width: 100%; border-collapse: collapse; border-radius: var(--card-radius); overflow: hidden; box-shadow: var(--shadow-md); }
+.compare-table th { background: #000; color: #fff; padding: 16px 20px; text-align: left; font-size: 14px; font-weight: 700; }
+.compare-table th:first-child { width: 200px; }
+.compare-table td { padding: 14px 20px; font-size: 13px; border-bottom: 1px solid #eee; }
+.compare-table tr:nth-child(even) td { background: #fafafa; }
+.compare-table .check { color: var(--red); font-weight: 700; font-size: 16px; }
+.compare-table .prod-header { text-align: center; font-weight: 700; font-size: 13px; }
+.compare-table .prod-header img { height: 80px; object-fit: contain; margin: 0 auto 8px; }
+
+/* ── CTA BANNER ── */
+.cta-banner { background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%); padding: 64px 24px; text-align: center; }
+.cta-banner h2 { color: #fff; font-size: 34px; font-weight: 800; margin-bottom: 12px; }
+.cta-banner p { color: rgba(255,255,255,.9); font-size: 16px; margin-bottom: 28px; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+.cta-banner a { display: inline-block; background: #fff; color: var(--red); font-size: 15px; font-weight: 700; padding: 14px 44px; border-radius: 4px; transition: var(--transition); text-transform: uppercase; letter-spacing: .5px; }
+.cta-banner a:hover { background: #f0f0f0; transform: translateY(-1px); }
+
+/* ── DISCOUNT BANNER ── */
+.discount-banner { background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%); padding: 48px 24px; text-align: center; border-top: 3px solid var(--red); }
+.discount-banner h2 { font-size: 32px; font-weight: 300; font-style: italic; color: #fff; margin-bottom: 6px; }
+.discount-banner p { font-size: 16px; color: var(--red); font-weight: 700; letter-spacing: .5px; }
+
+/* ── FOOTER ── */
+.ft { background: #111; color: #ddd; padding: 48px 24px; }
+.ft-inner { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.ft h4 { color: #fff; font-size: 15px; margin-bottom: 14px; }
+.ft a { display: block; font-size: 13px; color: #ddd; margin-bottom: 8px; transition: var(--transition); }
+.ft a:hover { color: var(--red); }
+.ft-bottom { background: #000; padding: 20px; text-align: center; }
+.ft-bottom p { color: #666; font-size: 12px; }
+
+/* ── RPS GRID HOVER ── */
+.rps-card { text-align:center; padding:24px 12px; border-radius:var(--card-radius); border:1px solid #eee; transition:var(--transition); }
+.rps-card:hover { border-color:var(--red); transform:translateY(-3px); box-shadow:var(--shadow-md); }
+.rps-card img { transition: transform .3s ease; }
+.rps-card:hover img { transform: scale(1.1); }
+
+/* ── PHOTO GRID HOVER ── */
+.photo-card { border-radius:var(--card-radius); overflow:hidden; position:relative; }
+.photo-card img { transition: transform .4s ease; }
+.photo-card:hover img { transform: scale(1.05); }
+
+/* ── DEVICE SHOWCASE HOVER ── */
+.device-item { text-align:center; transition:var(--transition); cursor:pointer; }
+.device-item:hover { transform:translateY(-6px); }
+.device-item img { transition: transform .3s ease; }
+.device-item:hover img { transform: scale(1.05); }
+</style>
+</head>
+<body>
+
+<!-- ══ AMAZON HEADER ══ -->
+<header class="hd">
+  <div class="hd-logo"><b style="color:#00a8e1;font-size:24px;font-style:italic;">business</b><small style="color:#f90;font-size:15px;font-weight:700;font-style:italic;display:block;margin-top:-4px;">prime</small></div>
+  <div class="hd-loc" style="display:flex;align-items:center;gap:6px;">
+    <span style="font-size:16px;">&#9678;</span>
+    <div>Delivering to Palatine 60074<br><strong>Update location</strong></div>
+  </div>
+  <div class="hd-search">
+    <select><option>All</option></select>
+    <input placeholder="Search Amazon Business">
+    <button style="background:#3665f3;border-radius:0 4px 4px 0;"><svg viewBox="0 0 24 24" fill="#fff"><path d="M10 2a8 8 0 015.29 13.71l4.5 4.5-1.42 1.42-4.5-4.5A8 8 0 1110 2zm0 2a6 6 0 100 12 6 6 0 000-12z"/></svg></button>
+  </div>
+  <div class="hd-r">
+    <div style="display:flex;align-items:center;gap:4px;"><span style="font-size:14px;">EN</span></div>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <div>Hello, sign in<strong>Account &amp; Lists &#9662;</strong></div>
+    </div>
+    <div>Returns<strong>&amp; Orders</strong></div>
+    <div class="cart"><span style="color:#f90;">3</span> Cart</div>
+  </div>
+</header>
+<div class="hd-sub">
+  <a href="#">&#9776; All</a><a href="#">Get the app &#9662;</a><a href="#">Business Essentials</a><a href="#">Same-Day Delivery</a><a href="#">Tax Supplies</a><a href="#">Climate Pledge Friendly</a><a href="#">Buy Again</a><a href="#" style="margin-left:auto;">Get same-day delivery</a><a href="#">Lists &#9662;</a><a href="#" style="color:#f90;font-weight:700;">Business Prime &#9662;</a>
+</div>
+
+<!-- ══ STORE NAV ══ -->
+<nav class="sn">
+  <a class="sn-brand" href="index.html">
+    <svg xmlns="http://www.w3.org/2000/svg" width="99" height="34" viewBox="0 0 99 34" fill="none">
+      <g clip-path="url(#sonim-logo)">
+        <path d="M2.66896 27.2304C4.05644 28.7688 6.34706 29.9663 8.37933 29.9663C10.6302 29.9663 11.986 28.6554 11.986 27.6124C11.986 26.3795 11.0387 25.7288 9.61665 25.4558L7.39743 25.0303C2.29357 24.0712 0.865609 22.3739 0.865609 19.7137C0.865609 16.5501 3.45508 13.6191 7.99511 13.6191C10.5154 13.6191 12.7368 14.3935 15.2137 16.2049L12.9922 19.0174C11.0829 17.3591 9.38921 16.9366 8.11361 16.9366C6.42509 16.9366 4.76527 17.783 4.76527 19.289C4.76527 20.4071 5.63676 20.9798 7.13833 21.2565L11.0829 22.0272C14.3061 22.6396 15.8864 24.2243 15.8864 26.9985C15.8864 29.7382 13.7099 33.2845 8.19016 33.2845C5.11048 33.2845 2.48347 32.1664 0 30.0031L2.66896 27.2304Z" fill="white"/>
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M22.0659 23.4514C22.0659 20.0935 24.4794 17.3973 27.8079 17.3973C31.1283 17.3973 33.5403 20.0935 33.5403 23.4514C33.5403 26.8034 31.1283 29.5055 27.8079 29.5055C24.4794 29.5055 22.0659 26.8034 22.0659 23.4514ZM18.0493 23.4515C18.0493 28.3897 21.6361 33.2845 27.808 33.2845C33.9776 33.2845 37.5623 28.3897 37.5623 23.4515C37.5623 18.5169 33.9776 13.6184 27.808 13.6184C21.6361 13.6184 18.0493 18.5169 18.0493 23.4515Z" fill="white"/>
+        <rect x="59.9989" y="14.1189" width="4.01301" height="18.6614" fill="white"/>
+        <path d="M67.7413 21.1044C67.7413 16.359 70.9005 13.6194 74.5594 13.6194C77.3742 13.6194 79.4204 14.9708 80.1528 16.9368H80.2264C80.9595 14.9708 83.0028 13.6194 85.8102 13.6194C89.4758 13.6194 92.6415 16.359 92.6415 21.1044V32.7806H88.6315V21.1383C88.6315 18.9028 87.202 17.6265 85.5452 17.6265C83.6167 17.6265 82.1902 18.7895 82.1902 21.6771V32.7806H78.1831V21.6771C78.1831 18.7895 76.7595 17.6265 74.8288 17.6265C73.169 17.6265 71.7514 18.9028 71.7514 21.1383V32.7806H67.7413V21.1044Z" fill="white"/>
+        <path d="M70.6712 2.17813C69.5546 1.53849 66.402 0.00012207 62.0269 0.00012207C56.82 0.00012207 53.7145 2.02797 53.3848 2.25689L54.4977 4.35761C54.8436 4.139 57.6929 2.4225 62.0364 2.4225C65.7359 2.4225 68.5476 3.77833 69.5384 4.32228L70.6712 2.17813Z" fill="white"/>
+        <path d="M68.1703 5.8223C67.4217 5.33723 65.4041 4.2854 62.0234 4.2854C58.3365 4.2854 56.3786 5.47635 55.8449 5.85616L56.9932 8.01944C57.3413 7.76403 59.0144 6.67171 62.0234 6.67171C64.7262 6.67171 66.4148 7.61829 67.0095 8.01503L68.1703 5.8223Z" fill="white"/>
+        <path d="M65.6977 9.48667C65.1449 9.15913 63.8112 8.52832 62.0225 8.52832C60.0536 8.52832 58.7162 9.25923 58.3098 9.51391L59.4677 11.7214C59.6215 11.6404 60.7241 11.0088 62.0873 11.0088C63.2282 11.0088 64.191 11.4586 64.5524 11.6536L65.6977 9.48667Z" fill="white"/>
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M96.7866 28.3197C97.9569 28.3197 98.9999 29.164 98.9999 30.4123C98.9999 31.6592 97.9569 32.5027 96.7866 32.5027C95.6163 32.5027 94.5703 31.6592 94.5703 30.4123C94.5703 29.164 95.6163 28.3197 96.7866 28.3197Z" fill="white"/>
+        <path d="M48.1474 13.5701C44.484 13.5914 40.0029 15.9976 40.0448 21.5335V32.7334H44.0564V21.5718C44.0873 18.7505 46.4942 17.5823 48.1474 17.5823C49.8065 17.5823 52.1155 18.3913 52.2723 21.5718V32.7334H56.2794V21.5335C56.1771 15.7827 51.8152 13.5914 48.1474 13.5701Z" fill="white"/>
+      </g>
+      <defs><clipPath id="sonim-logo"><rect width="99" height="33.2846" fill="white"/></clipPath></defs>
+    </svg>
+  </a>
+  <div class="sn-links">
+    <a href="index.html" class="active">Home</a>
+    <a href="phones.html">Phones</a>
+    <a href="hotspots.html">Hotspots</a>
+    <a href="accessories.html">Accessories</a>
+  </div>
+</nav>
+
+<!-- ══ HERO BANNER ══ -->
+<section class="hero">
+  <video autoplay muted loop playsinline poster="assets/lifestyle/phoneslanding_heronew.jpg" style="width:100%;height:100%;object-fit:cover;">
+    <source src="https://servd-sonim-tech.b-cdn.net/production/products/xppro_web_banner_1080p.webm" type="video/webm">
+    <source src="https://servd-sonim-tech.b-cdn.net/production/products/xppro_web_banner_1080p.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay">
+    <div>
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="120" height="41" viewBox="0 0 99 34" fill="none">
+          <g clip-path="url(#hero-logo)">
+            <path d="M2.66896 27.2304C4.05644 28.7688 6.34706 29.9663 8.37933 29.9663C10.6302 29.9663 11.986 28.6554 11.986 27.6124C11.986 26.3795 11.0387 25.7288 9.61665 25.4558L7.39743 25.0303C2.29357 24.0712 0.865609 22.3739 0.865609 19.7137C0.865609 16.5501 3.45508 13.6191 7.99511 13.6191C10.5154 13.6191 12.7368 14.3935 15.2137 16.2049L12.9922 19.0174C11.0829 17.3591 9.38921 16.9366 8.11361 16.9366C6.42509 16.9366 4.76527 17.783 4.76527 19.289C4.76527 20.4071 5.63676 20.9798 7.13833 21.2565L11.0829 22.0272C14.3061 22.6396 15.8864 24.2243 15.8864 26.9985C15.8864 29.7382 13.7099 33.2845 8.19016 33.2845C5.11048 33.2845 2.48347 32.1664 0 30.0031L2.66896 27.2304Z" fill="white"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M22.0659 23.4514C22.0659 20.0935 24.4794 17.3973 27.8079 17.3973C31.1283 17.3973 33.5403 20.0935 33.5403 23.4514C33.5403 26.8034 31.1283 29.5055 27.8079 29.5055C24.4794 29.5055 22.0659 26.8034 22.0659 23.4514ZM18.0493 23.4515C18.0493 28.3897 21.6361 33.2845 27.808 33.2845C33.9776 33.2845 37.5623 28.3897 37.5623 23.4515C37.5623 18.5169 33.9776 13.6184 27.808 13.6184C21.6361 13.6184 18.0493 18.5169 18.0493 23.4515Z" fill="white"/>
+            <rect x="59.9989" y="14.1189" width="4.01301" height="18.6614" fill="white"/>
+            <path d="M67.7413 21.1044C67.7413 16.359 70.9005 13.6194 74.5594 13.6194C77.3742 13.6194 79.4204 14.9708 80.1528 16.9368H80.2264C80.9595 14.9708 83.0028 13.6194 85.8102 13.6194C89.4758 13.6194 92.6415 16.359 92.6415 21.1044V32.7806H88.6315V21.1383C88.6315 18.9028 87.202 17.6265 85.5452 17.6265C83.6167 17.6265 82.1902 18.7895 82.1902 21.6771V32.7806H78.1831V21.6771C78.1831 18.7895 76.7595 17.6265 74.8288 17.6265C73.169 17.6265 71.7514 18.9028 71.7514 21.1383V32.7806H67.7413V21.1044Z" fill="white"/>
+            <path d="M70.6712 2.17813C69.5546 1.53849 66.402 0.00012207 62.0269 0.00012207C56.82 0.00012207 53.7145 2.02797 53.3848 2.25689L54.4977 4.35761C54.8436 4.139 57.6929 2.4225 62.0364 2.4225C65.7359 2.4225 68.5476 3.77833 69.5384 4.32228L70.6712 2.17813Z" fill="white"/>
+            <path d="M68.1703 5.8223C67.4217 5.33723 65.4041 4.2854 62.0234 4.2854C58.3365 4.2854 56.3786 5.47635 55.8449 5.85616L56.9932 8.01944C57.3413 7.76403 59.0144 6.67171 62.0234 6.67171C64.7262 6.67171 66.4148 7.61829 67.0095 8.01503L68.1703 5.8223Z" fill="white"/>
+            <path d="M65.6977 9.48667C65.1449 9.15913 63.8112 8.52832 62.0225 8.52832C60.0536 8.52832 58.7162 9.25923 58.3098 9.51391L59.4677 11.7214C59.6215 11.6404 60.7241 11.0088 62.0873 11.0088C63.2282 11.0088 64.191 11.4586 64.5524 11.6536L65.6977 9.48667Z" fill="white"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M96.7866 28.3197C97.9569 28.3197 98.9999 29.164 98.9999 30.4123C98.9999 31.6592 97.9569 32.5027 96.7866 32.5027C95.6163 32.5027 94.5703 31.6592 94.5703 30.4123C94.5703 29.164 95.6163 28.3197 96.7866 28.3197Z" fill="white"/>
+            <path d="M48.1474 13.5701C44.484 13.5914 40.0029 15.9976 40.0448 21.5335V32.7334H44.0564V21.5718C44.0873 18.7505 46.4942 17.5823 48.1474 17.5823C49.8065 17.5823 52.1155 18.3913 52.2723 21.5718V32.7334H56.2794V21.5335C56.1771 15.7827 51.8152 13.5914 48.1474 13.5701Z" fill="white"/>
+          </g>
+          <defs><clipPath id="hero-logo"><rect width="99" height="33.2846" fill="white"/></clipPath></defs>
+        </svg>
+        <span style="width:1px;height:28px;background:rgba(255,255,255,.4);"></span>
+        <span style="color:#fff;font-size:16px;font-weight:400;letter-spacing:.5px;opacity:.9;">for business</span>
+      </div>
+      <h1>Built for the World's <strong>Toughest Jobs</strong></h1>
+      <p>Ultra-rugged phones, hotspots, and accessories engineered for extreme conditions. MIL-STD-810H certified. IP68/IP69K rated.</p>
+      <a href="phones.html" class="hero-btn">Shop All Products</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ STATS BAR ══ -->
+<div class="stats-bar">
+  <div class="stat"><div class="num">MIL-STD</div><p>810H military-grade durability certification</p></div>
+  <div class="stat"><div class="num">IP68/69K</div><p>Water, dust &amp; high-pressure spray resistant</p></div>
+  <div class="stat"><div class="num">3-Year</div><p>Comprehensive warranty on all devices</p></div>
+  <div class="stat"><div class="num">12</div><p>Rugged Performance Standards benchmarks</p></div>
+</div>
+
+<!-- ══ SHOP BY CATEGORY ══ -->
+<div class="section">
+  <h2 class="section-title">Shop by Category</h2>
+  <p class="section-subtitle">Equip your workforce with ultra-rugged devices built for any environment</p>
+  <div class="cat-grid">
+    <a class="cat-card" href="phones.html">
+      <div class="cat-card-img"><img src="assets/phones/XP-Pro_E_GEN-Front.png" alt="Rugged Phones"></div>
+      <div class="cat-card-info"><h3>Rugged Phones</h3><p>9 ultra-rugged smartphones and feature phones</p><span class="cat-link">Shop Phones &rarr;</span></div>
+    </a>
+    <a class="cat-card" href="hotspots.html">
+      <div class="cat-card-img"><img src="assets/hotspots/Sonim-Spot-product.png" alt="Mobile Hotspots"></div>
+      <div class="cat-card-info"><h3>Mobile Hotspots</h3><p>6 portable Wi-Fi and 5G hotspot devices</p><span class="cat-link">Shop Hotspots &rarr;</span></div>
+    </a>
+    <a class="cat-card" href="accessories.html">
+      <div class="cat-card-img"><img src="assets/accessories/VALOR_KLEIN_FRONT_FULL-web2.png" alt="Accessories"></div>
+      <div class="cat-card-info"><h3>Accessories</h3><p>Cases, chargers, headsets, mounts &amp; more</p><span class="cat-link">Shop Accessories &rarr;</span></div>
+    </a>
+  </div>
+</div>
+
+<!-- ══ WHAT'S NEW ══ -->
+<div class="section-alt">
+  <div class="section">
+    <h2 class="section-title">What's New</h2>
+    <p class="section-subtitle">The latest additions to the Sonim product lineup</p>
+    <div class="wn-grid">
+      <div class="wn-card">
+        <span class="wn-badge">NEW</span>
+        <img src="assets/phones/XP-Pro-Thermal-Front-ThermalScreen-1.png" alt="XP Pro Thermal">
+        <h4>XP Pro Thermal</h4>
+        <p>FLIR thermal imaging meets ultra-rugged 5G performance</p>
+        <div class="wn-price">$1,299<sup style="font-size:11px;">99</sup></div>
+        <a class="wn-btn" href="phones.html">Add to Cart</a>
+      </div>
+      <div class="wn-card">
+        <span class="wn-badge">NEW</span>
+        <img src="assets/hotspots/MegaConnect_Index_Thumb.png" alt="MegaConnect">
+        <h4>MegaConnect HPUE Hotspot</h4>
+        <p>World's first hotspot with FirstNet MegaRange technology</p>
+        <div class="wn-price">$399<sup style="font-size:11px;">99</sup></div>
+        <a class="wn-btn" href="hotspots.html">Add to Cart</a>
+      </div>
+      <div class="wn-card">
+        <span class="wn-badge">NEW</span>
+        <img src="assets/phones/XP-Pro_E_GEN-Front.png" alt="XP Pro">
+        <h4>XP Pro 5G Smartphone</h4>
+        <p>The next generation ultra-rugged 5G smartphone</p>
+        <div class="wn-price">$999<sup style="font-size:11px;">99</sup></div>
+        <a class="wn-btn" href="phones.html">Add to Cart</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SPLIT BANNER: PHONES + HOTSPOTS ══ -->
+<div class="section">
+  <div class="split-banner">
+    <div class="split-card">
+      <img src="assets/lifestyle/SonimDifference_heronew2.jpg" alt="Sonim rugged devices in the field">
+      <div class="split-card-overlay">
+        <h4>Ultra-Rugged Phones</h4>
+        <p>9 models of 5G smartphones and PTT devices built for the world's toughest work environments.</p>
+        <a href="phones.html" class="btn-sm">Shop Phones</a>
+      </div>
+    </div>
+    <div class="split-card">
+      <img src="assets/lifestyle/Facility_Management_iconshero_new.jpg" alt="Connectivity in the field">
+      <div class="split-card-overlay">
+        <h4>Mobile Hotspots &amp; Wi-Fi</h4>
+        <p>Portable 4G/5G connectivity devices with military-grade durability for teams in the field.</p>
+        <a href="hotspots.html" class="btn-sm">Shop Hotspots</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SHOP BY INDUSTRY ══ -->
+<div class="section-alt">
+  <div class="section">
+    <h2 class="section-title">Shop by Industry</h2>
+    <p class="section-subtitle">Tailored solutions for the toughest work environments</p>
+
+    <div class="interest-row">
+      <div class="interest-hero">
+        <img src="assets/lifestyle/Industries_PublicSafety2.jpg" alt="Public Safety">
+        <div class="interest-hero-overlay">
+          <h3>Public Safety</h3>
+          <p>Mission-critical devices for first responders &amp; law enforcement</p>
+        </div>
+      </div>
+      <div class="interest-products">
+        <a class="interest-prod-card" href="phones.html"><img src="assets/phones/XP-Pro-Thermal-Front-ThermalScreen-1.png" alt="XP Pro Thermal"><span>XP Pro Thermal</span></a>
+        <a class="interest-prod-card" href="phones.html"><img src="assets/phones/Sonim-XP5plus_product.png" alt="XP5plus"><span>XP5plus PTT</span></a>
+        <a class="interest-prod-card" href="hotspots.html"><img src="assets/hotspots/MegaConnect_Index_Thumb.png" alt="MegaConnect"><span>MegaConnect HPUE</span></a>
+      </div>
+    </div>
+
+    <div class="interest-row reverse">
+      <div class="interest-hero">
+        <img src="assets/lifestyle/Industries_Manufacturing.jpg" alt="Construction &amp; Manufacturing">
+        <div class="interest-hero-overlay">
+          <h3>Construction &amp; Energy</h3>
+          <p>Built to withstand dust, drops, and extreme temperatures</p>
+        </div>
+      </div>
+      <div class="interest-products">
+        <a class="interest-prod-card" href="phones.html"><img src="assets/phones/Sonim-XP10_Front_web.png" alt="XP10"><span>XP10 5G</span></a>
+        <a class="interest-prod-card" href="phones.html"><img src="assets/phones/XP3plus5G_T-Mobile-FrontClosed_with-Camera.png" alt="XP3plus 5G"><span>XP3plus 5G</span></a>
+        <a class="interest-prod-card" href="hotspots.html"><img src="assets/hotspots/Sonim-Spot-product.png" alt="H500"><span>H500 Mobile Hotspot</span></a>
+      </div>
+    </div>
+
+    <div class="interest-row">
+      <div class="interest-hero">
+        <img src="assets/lifestyle/Industries_Healthcare.jpg" alt="Healthcare">
+        <div class="interest-hero-overlay">
+          <h3>Healthcare &amp; Logistics</h3>
+          <p>Reliable connectivity for healthcare workers, drivers, and field teams</p>
+        </div>
+      </div>
+      <div class="interest-products">
+        <a class="interest-prod-card" href="phones.html"><img src="assets/phones/XP100.png" alt="XP100"><span>XP100</span></a>
+        <a class="interest-prod-card" href="phones.html"><img src="assets/phones/XP3plus_Product.png" alt="XP3plus"><span>XP3plus Flip</span></a>
+        <a class="interest-prod-card" href="hotspots.html"><img src="assets/hotspots/Sonim-Spot-H100.png" alt="H100"><span>Spot H100 4G</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FULL-WIDTH BANNER: RUGGED PERFORMANCE ══ -->
+<div class="fw-banner">
+  <img src="assets/lifestyle/PerformancePromise.png" alt="Sonim Rugged Performance">
+  <div class="fw-banner-overlay">
+    <div>
+      <h3>Sonim's Rugged Performance Promise</h3>
+      <p>12 benchmarks for unmatched endurance and durability, built on over a decade of real-world feedback.</p>
+      <a href="phones.html" class="btn">See How We Define Rugged</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══ THE SONIM DIFFERENCE (value props) ══ -->
+<div class="section-dark">
+  <div class="section">
+    <h2 class="section-title section-title-light">The Sonim Difference</h2>
+    <p class="section-subtitle section-subtitle-light">Why the world's toughest industries choose Sonim</p>
+    <div class="val-grid">
+      <div class="val-card">
+        <img src="assets/lifestyle/Sonim_Iconography_RPS-Drop_2024-10-04-031038_btaf.svg" alt="Drop proof" style="height:48px;margin-bottom:16px;filter:brightness(0) invert(1);">
+        <h4>Military-Grade Build</h4>
+        <p>Every device passes MIL-STD-810H testing for drops, vibration, extreme temps, and more.</p>
+      </div>
+      <div class="val-card">
+        <img src="assets/lifestyle/Sonim_Iconography_RPS-Waterproof_2024-10-04-031147_xcan.svg" alt="Waterproof" style="height:48px;margin-bottom:16px;filter:brightness(0) invert(1);">
+        <h4>Fully Sealed</h4>
+        <p>IP68/IP69K rated. Survives submersion, dust storms, and high-pressure water jets.</p>
+      </div>
+      <div class="val-card">
+        <img src="assets/lifestyle/Sonim_Iconography_RPS-Shock.svg" alt="Shock proof" style="height:48px;margin-bottom:16px;filter:brightness(0) invert(1);">
+        <h4>5G Connectivity</h4>
+        <p>Next-gen 5G across all flagship devices for real-time data, video, and push-to-talk.</p>
+      </div>
+      <div class="val-card">
+        <img src="assets/lifestyle/Sonim_Iconography_RPSGeneral.svg" alt="SonimWare" style="height:48px;margin-bottom:16px;filter:brightness(0) invert(1);">
+        <h4>SonimWare MDM</h4>
+        <p>Enterprise device management, remote configuration, and fleet deployment tools built in.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 12 RUGGED PERFORMANCE STANDARDS ══ -->
+<div class="section">
+  <h2 class="section-title" style="text-align:center;">12 Rugged Performance Standards</h2>
+  <p class="section-subtitle" style="text-align:center;">Built on over a decade of real-world feedback in the world's toughest environments</p>
+  <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:20px;">
+    <div class="rps-card">
+      <img src="assets/lifestyle/Sonim_Iconography_RPS-Drop_2024-10-04-031038_btaf.svg" alt="Drop" style="height:44px;margin:0 auto 12px;">
+      <div style="font-size:12px;font-weight:700;color:var(--text);">Drop Proof</div>
+    </div>
+    <div class="rps-card">
+      <img src="assets/lifestyle/Sonim_Iconography_RPS-Waterproof_2024-10-04-031147_xcan.svg" alt="Waterproof" style="height:44px;margin:0 auto 12px;">
+      <div style="font-size:12px;font-weight:700;color:var(--text);">Waterproof</div>
+    </div>
+    <div class="rps-card">
+      <img src="assets/lifestyle/Sonim_Iconography_RPS-Dustproof.svg" alt="Dustproof" style="height:44px;margin:0 auto 12px;">
+      <div style="font-size:12px;font-weight:700;color:var(--text);">Dustproof</div>
+    </div>
+    <div class="rps-card">
+      <img src="assets/lifestyle/Sonim_Iconography_RPS-Shock.svg" alt="Shock" style="height:44px;margin:0 auto 12px;">
+      <div style="font-size:12px;font-weight:700;color:var(--text);">Shock Resistant</div>
+    </div>
+    <div class="rps-card">
+      <img src="assets/lifestyle/Sonim_Iconography_RPS-Temp_2024-10-04-031140_ocqr.svg" alt="Temperature" style="height:44px;margin:0 auto 12px;">
+      <div style="font-size:12px;font-weight:700;color:var(--text);">Extreme Temps</div>
+    </div>
+    <div class="rps-card">
+      <img src="assets/lifestyle/Sonim_Iconography_Spray.svg" alt="Spray" style="height:44px;margin:0 auto 12px;">
+      <div style="font-size:12px;font-weight:700;color:var(--text);">Pressure Spray</div>
+    </div>
+    <div class="rps-card">
+      <img src="assets/lifestyle/Sonim_Iconography_RPS-Puncture_2024-10-04-031124_mijk.svg" alt="Puncture" style="height:44px;margin:0 auto 12px;">
+      <div style="font-size:12px;font-weight:700;color:var(--text);">Puncture Resistant</div>
+    </div>
+    <div class="rps-card">
+      <img src="assets/lifestyle/Sonim_Iconography_RPS-Pressure_2024-10-04-031116_lzfv.svg" alt="Pressure" style="height:44px;margin:0 auto 12px;">
+      <div style="font-size:12px;font-weight:700;color:var(--text);">Pressure Tested</div>
+    </div>
+    <div class="rps-card">
+      <img src="assets/lifestyle/Sonim_Iconography_RPS-Audio.svg" alt="Audio" style="height:44px;margin:0 auto 12px;">
+      <div style="font-size:12px;font-weight:700;color:var(--text);">Loud Audio</div>
+    </div>
+    <div class="rps-card">
+      <img src="assets/lifestyle/Sonim_Iconography_RPS-DualBattery.svg" alt="Battery" style="height:44px;margin:0 auto 12px;">
+      <div style="font-size:12px;font-weight:700;color:var(--text);">Long Battery Life</div>
+    </div>
+    <div class="rps-card">
+      <img src="assets/lifestyle/Sonim_Iconography_RPS-Glove.svg" alt="Glove" style="height:44px;margin:0 auto 12px;">
+      <div style="font-size:12px;font-weight:700;color:var(--text);">Glove Friendly</div>
+    </div>
+    <div class="rps-card">
+      <img src="assets/lifestyle/Sonim_Iconography_RPSGeneral.svg" alt="General" style="height:44px;margin:0 auto 12px;">
+      <div style="font-size:12px;font-weight:700;color:var(--text);">Field Proven</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FEATURED PRODUCTS ══ -->
+<div class="section">
+  <h2 class="section-title">Featured Products</h2>
+  <p class="section-subtitle">Best sellers across the Sonim product portfolio</p>
+  <div class="prod-grid">
+    <div class="prod-card">
+      <div class="prod-card-img"><img src="assets/phones/XP-Pro-Thermal-Front-ThermalScreen-1.png" alt="XP Pro Thermal"></div>
+      <div class="prod-card-info">
+        <h4>Sonim XP Pro Thermal 5G</h4>
+        <div class="prod-card-stars"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="count">87</span></div>
+        <div class="prod-card-price">$1,299<span class="cents">99</span></div>
+        <button class="prod-card-btn">Add to Cart</button>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-card-img"><img src="assets/phones/XP-Pro_E_GEN-Front.png" alt="XP Pro"></div>
+      <div class="prod-card-info">
+        <h4>Sonim XP Pro Ultra-Rugged 5G</h4>
+        <div class="prod-card-stars"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="count">214</span></div>
+        <div class="prod-card-price">$999<span class="cents">99</span></div>
+        <button class="prod-card-btn">Add to Cart</button>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-card-img"><img src="assets/phones/Sonim-XP10_Front_web.png" alt="XP10"></div>
+      <div class="prod-card-info">
+        <h4>Sonim XP10 5G Smartphone</h4>
+        <div class="prod-card-stars"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="count">1,247</span></div>
+        <div class="prod-card-price">$699<span class="cents">99</span></div>
+        <button class="prod-card-btn">Add to Cart</button>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-card-img"><img src="assets/hotspots/MegaConnect_Index_Thumb.png" alt="MegaConnect"></div>
+      <div class="prod-card-info">
+        <h4>MegaConnect HPUE Hotspot</h4>
+        <div class="prod-card-stars"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="count">56</span></div>
+        <div class="prod-card-price">$399<span class="cents">99</span></div>
+        <button class="prod-card-btn">Add to Cart</button>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-card-img"><img src="assets/phones/Sonim-XP5plus_product.png" alt="XP5plus"></div>
+      <div class="prod-card-info">
+        <h4>Sonim XP5plus PTT Phone</h4>
+        <div class="prod-card-stars"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="count">892</span></div>
+        <div class="prod-card-price">$349<span class="cents">99</span></div>
+        <button class="prod-card-btn">Add to Cart</button>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-card-img"><img src="assets/hotspots/Sonim-Spot-product.png" alt="H500"></div>
+      <div class="prod-card-info">
+        <h4>Sonim Spot H500 5G Hotspot</h4>
+        <div class="prod-card-stars"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="count">328</span></div>
+        <div class="prod-card-price">$299<span class="cents">99</span></div>
+        <button class="prod-card-btn">Add to Cart</button>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-card-img"><img src="assets/phones/XP3plus5G_T-Mobile-FrontClosed_with-Camera.png" alt="XP3plus 5G"></div>
+      <div class="prod-card-info">
+        <h4>Sonim XP3plus 5G Flip</h4>
+        <div class="prod-card-stars"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="count">567</span></div>
+        <div class="prod-card-price">$249<span class="cents">99</span></div>
+        <button class="prod-card-btn">Add to Cart</button>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-card-img"><img src="assets/phones/XP100.png" alt="XP100"></div>
+      <div class="prod-card-info">
+        <h4>Sonim XP100 Rugged Phone</h4>
+        <div class="prod-card-stars"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="count">445</span></div>
+        <div class="prod-card-price">$149<span class="cents">99</span></div>
+        <button class="prod-card-btn">Add to Cart</button>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-card-img"><img src="assets/hotspots/Sonim-Spot-H100.png" alt="H100"></div>
+      <div class="prod-card-info">
+        <h4>Sonim Spot H100 4G Hotspot</h4>
+        <div class="prod-card-stars"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="count">189</span></div>
+        <div class="prod-card-price">$149<span class="cents">99</span></div>
+        <button class="prod-card-btn">Add to Cart</button>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-card-img"><img src="assets/accessories/VALOR_KLEIN_FRONT_FULL-web2.png" alt="RSM"></div>
+      <div class="prod-card-info">
+        <h4>Sonim Remote Speaker Mic</h4>
+        <div class="prod-card-stars"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="count">234</span></div>
+        <div class="prod-card-price">$89<span class="cents">99</span></div>
+        <button class="prod-card-btn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TESTIMONIALS ══ -->
+<div class="testimonial-strip">
+  <div class="testimonial-inner">
+    <div class="quote">Sonim phones have reduced our device replacement costs by over 60%. In construction, you need a phone that can take a beating and keep working. Sonim delivers every single time.</div>
+    <div class="attr"><strong>Mike Reynolds</strong> &mdash; VP of Operations, Pacific Northwest Construction Group</div>
+  </div>
+</div>
+<div style="background:#111;padding:0;">
+  <div style="max-width:1440px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:0;">
+    <div style="padding:40px 32px;border-right:1px solid rgba(255,255,255,.1);">
+      <div style="color:var(--red);font-size:32px;margin-bottom:8px;">&ldquo;</div>
+      <p style="color:rgba(255,255,255,.85);font-size:14px;line-height:1.6;font-style:italic;margin-bottom:16px;">We deployed 2,500 XP10s across our field operations. Zero downtime from device failures in 18 months.</p>
+      <p style="color:rgba(255,255,255,.45);font-size:12px;"><strong style="color:rgba(255,255,255,.7);">Sarah Chen</strong> &mdash; IT Director, National Grid Services</p>
+    </div>
+    <div style="padding:40px 32px;border-right:1px solid rgba(255,255,255,.1);">
+      <div style="color:var(--red);font-size:32px;margin-bottom:8px;">&ldquo;</div>
+      <p style="color:rgba(255,255,255,.85);font-size:14px;line-height:1.6;font-style:italic;margin-bottom:16px;">The MegaConnect hotspot gives our first responders connectivity where nothing else works. It's been a game changer for rural incident command.</p>
+      <p style="color:rgba(255,255,255,.45);font-size:12px;"><strong style="color:rgba(255,255,255,.7);">Chief Dan Torres</strong> &mdash; County Fire &amp; Rescue</p>
+    </div>
+    <div style="padding:40px 32px;">
+      <div style="color:var(--red);font-size:32px;margin-bottom:8px;">&ldquo;</div>
+      <p style="color:rgba(255,255,255,.85);font-size:14px;line-height:1.6;font-style:italic;margin-bottom:16px;">Our drivers dropped their old phones constantly. Since switching to Sonim XP5plus, warranty claims dropped 85%. The ROI paid for itself in 4 months.</p>
+      <p style="color:rgba(255,255,255,.45);font-size:12px;"><strong style="color:rgba(255,255,255,.7);">James Park</strong> &mdash; Fleet Manager, Pacific Logistics</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ LIFESTYLE PHOTO GRID ══ -->
+<div class="section">
+  <h2 class="section-title">Built for Real Work</h2>
+  <p class="section-subtitle">See Sonim devices in action across the world's toughest industries</p>
+  <div style="display:grid; grid-template-columns:2fr 1fr 1fr; gap:16px; margin-bottom:16px;">
+    <div class="photo-card" style="min-height:300px;">
+      <img src="assets/lifestyle/GettyImages-1291088811_NS_2024-10-01-194842_xjfn.jpg" alt="Sonim in field" style="width:100%; height:100%; object-fit:cover;">
+      <div style="position:absolute;bottom:0;left:0;right:0;padding:24px;background:linear-gradient(transparent,rgba(0,0,0,.7));">
+        <h4 style="color:#fff;font-size:18px;font-weight:700;">Field Operations</h4>
+      </div>
+    </div>
+    <div class="photo-card">
+      <img src="assets/lifestyle/Facility_collage2.jpg" alt="Facility management" style="width:100%; height:100%; object-fit:cover;">
+      <div style="position:absolute;bottom:0;left:0;right:0;padding:20px;background:linear-gradient(transparent,rgba(0,0,0,.7));">
+        <h4 style="color:#fff;font-size:15px;font-weight:700;">Facility Management</h4>
+      </div>
+    </div>
+    <div class="photo-card">
+      <img src="assets/lifestyle/Facility_collage3.jpg" alt="Outdoor work" style="width:100%; height:100%; object-fit:cover;">
+      <div style="position:absolute;bottom:0;left:0;right:0;padding:20px;background:linear-gradient(transparent,rgba(0,0,0,.7));">
+        <h4 style="color:#fff;font-size:15px;font-weight:700;">Outdoor Teams</h4>
+      </div>
+    </div>
+  </div>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+    <div class="photo-card" style="min-height:240px;">
+      <img src="assets/lifestyle/Difference_ImageTopRight_2024-10-01-194841_bkdq.jpg" alt="Rugged testing" style="width:100%; height:100%; object-fit:cover;">
+      <div style="position:absolute;bottom:0;left:0;right:0;padding:24px;background:linear-gradient(transparent,rgba(0,0,0,.7));">
+        <h4 style="color:#fff;font-size:18px;font-weight:700;">Rugged by Design</h4>
+        <p style="color:rgba(255,255,255,.8);font-size:13px;">Every device tested beyond industry standards</p>
+      </div>
+    </div>
+    <div class="photo-card" style="min-height:240px;">
+      <img src="assets/lifestyle/Difference_ImageBottomRight_2024-10-01-194840_jkev.jpg" alt="Enterprise deployment" style="width:100%; height:100%; object-fit:cover;">
+      <div style="position:absolute;bottom:0;left:0;right:0;padding:24px;background:linear-gradient(transparent,rgba(0,0,0,.7));">
+        <h4 style="color:#fff;font-size:18px;font-weight:700;">Enterprise Ready</h4>
+        <p style="color:rgba(255,255,255,.8);font-size:13px;">Fleet deployment and management built in</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ DEVICES SHOWCASE ══ -->
+<div style="background:linear-gradient(135deg,#000 0%,#1a1a1a 50%,#111 100%);padding:64px 24px;text-align:center;">
+  <div style="max-width:1440px;margin:0 auto;">
+    <h2 style="color:#fff;font-size:28px;font-weight:800;margin-bottom:8px;">The Complete Sonim Lineup</h2>
+    <p style="color:rgba(255,255,255,.6);font-size:15px;margin-bottom:40px;">Phones, hotspots, and accessories — all built to the same uncompromising standard</p>
+    <div style="display:flex;align-items:flex-end;justify-content:center;gap:32px;padding:0 40px;">
+      <div class="device-item">
+        <img src="assets/phones/XP-Pro-Thermal-Front-ThermalScreen-1.png" alt="XP Pro Thermal" style="height:200px;object-fit:contain;margin:0 auto 12px;">
+        <div style="color:#fff;font-size:13px;font-weight:700;">XP Pro Thermal</div>
+        <div style="color:var(--red);font-size:12px;">$1,299.99</div>
+      </div>
+      <div class="device-item">
+        <img src="assets/phones/XP-Pro_E_GEN-Front.png" alt="XP Pro" style="height:220px;object-fit:contain;margin:0 auto 12px;">
+        <div style="color:#fff;font-size:13px;font-weight:700;">XP Pro</div>
+        <div style="color:var(--red);font-size:12px;">$999.99</div>
+      </div>
+      <div class="device-item">
+        <img src="assets/phones/Sonim-XP10_Front_web.png" alt="XP10" style="height:200px;object-fit:contain;margin:0 auto 12px;">
+        <div style="color:#fff;font-size:13px;font-weight:700;">XP10</div>
+        <div style="color:var(--red);font-size:12px;">$699.99</div>
+      </div>
+      <div class="device-item">
+        <img src="assets/phones/XP3plus5G_T-Mobile-FrontClosed_with-Camera.png" alt="XP3plus 5G" style="height:160px;object-fit:contain;margin:0 auto 12px;">
+        <div style="color:#fff;font-size:13px;font-weight:700;">XP3plus 5G</div>
+        <div style="color:var(--red);font-size:12px;">$249.99</div>
+      </div>
+      <div class="device-item">
+        <img src="assets/hotspots/Sonim-Spot-product.png" alt="H500" style="height:140px;object-fit:contain;margin:0 auto 12px;">
+        <div style="color:#fff;font-size:13px;font-weight:700;">H500 Hotspot</div>
+        <div style="color:var(--red);font-size:12px;">$299.99</div>
+      </div>
+      <div class="device-item">
+        <img src="assets/hotspots/MegaConnect_Index_Thumb.png" alt="MegaConnect" style="height:140px;object-fit:contain;margin:0 auto 12px;">
+        <div style="color:#fff;font-size:13px;font-weight:700;">MegaConnect</div>
+        <div style="color:var(--red);font-size:12px;">$399.99</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PRODUCT COMPARISON TABLE ══ -->
+<div class="section-alt">
+  <div class="section">
+    <h2 class="section-title">Compare Top Phones</h2>
+    <p class="section-subtitle">Find the right Sonim device for your workforce</p>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th class="prod-header"><img src="assets/phones/XP-Pro-Thermal-Front-ThermalScreen-1.png" alt="XP Pro Thermal">XP Pro Thermal</th>
+          <th class="prod-header"><img src="assets/phones/XP-Pro_E_GEN-Front.png" alt="XP Pro">XP Pro</th>
+          <th class="prod-header"><img src="assets/phones/Sonim-XP10_Front_web.png" alt="XP10">XP10</th>
+          <th class="prod-header"><img src="assets/phones/Sonim-XP5plus_product.png" alt="XP5plus">XP5plus</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Network</strong></td><td>5G</td><td>5G</td><td>5G</td><td>4G LTE</td></tr>
+        <tr><td><strong>Display</strong></td><td>6.0" FHD+</td><td>6.0" FHD+</td><td>6.0" FHD+</td><td>2.8"</td></tr>
+        <tr><td><strong>FLIR Thermal</strong></td><td class="check">&#10003;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+        <tr><td><strong>Push-to-Talk</strong></td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td></tr>
+        <tr><td><strong>IP Rating</strong></td><td>IP68/IP69K</td><td>IP68/IP69K</td><td>IP68</td><td>IP68</td></tr>
+        <tr><td><strong>MIL-STD-810H</strong></td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td></tr>
+        <tr><td><strong>Battery</strong></td><td>4,500 mAh</td><td>4,500 mAh</td><td>4,500 mAh</td><td>3,000 mAh</td></tr>
+        <tr><td><strong>Price</strong></td><td><strong>$1,299.99</strong></td><td><strong>$999.99</strong></td><td><strong>$699.99</strong></td><td><strong>$349.99</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ ACCESSORIES SHOWCASE ══ -->
+<div class="section">
+  <h2 class="section-title">Complete Your Setup</h2>
+  <p class="section-subtitle">Essential accessories for every Sonim device</p>
+  <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:14px;">
+    <a href="accessories.html" style="background:#fff;border-radius:var(--card-radius);overflow:hidden;border:1px solid #eee;transition:var(--transition);display:flex;flex-direction:column;align-items:center;padding:20px 12px 16px;">
+      <img src="assets/accessories/XP5S_LEATHER_FITTED_TB_RFANGLE_MCLIP.webp" alt="Cases" style="height:90px;object-fit:contain;margin-bottom:10px;">
+      <span style="font-size:12px;font-weight:600;text-align:center;">Cases &amp; Holsters</span>
+    </a>
+    <a href="accessories.html" style="background:#fff;border-radius:var(--card-radius);overflow:hidden;border:1px solid #eee;transition:var(--transition);display:flex;flex-direction:column;align-items:center;padding:20px 12px 16px;">
+      <img src="assets/accessories/SONIM_USBC_CABLE.webp" alt="Chargers" style="height:90px;object-fit:contain;margin-bottom:10px;">
+      <span style="font-size:12px;font-weight:600;text-align:center;">Batteries &amp; Charging</span>
+    </a>
+    <a href="accessories.html" style="background:#fff;border-radius:var(--card-radius);overflow:hidden;border:1px solid #eee;transition:var(--transition);display:flex;flex-direction:column;align-items:center;padding:20px 12px 16px;">
+      <img src="assets/accessories/VALOR_KLEIN_FRONT_FULL-web2.png" alt="RSMs" style="height:90px;object-fit:contain;margin-bottom:10px;">
+      <span style="font-size:12px;font-weight:600;text-align:center;">Speaker Mics</span>
+    </a>
+    <a href="accessories.html" style="background:#fff;border-radius:var(--card-radius);overflow:hidden;border:1px solid #eee;transition:var(--transition);display:flex;flex-direction:column;align-items:center;padding:20px 12px 16px;">
+      <img src="assets/accessories/Sonim-Adapter-webpng.png" alt="Adapters" style="height:90px;object-fit:contain;margin-bottom:10px;">
+      <span style="font-size:12px;font-weight:600;text-align:center;">Cords &amp; Adapters</span>
+    </a>
+    <a href="accessories.html" style="background:#fff;border-radius:var(--card-radius);overflow:hidden;border:1px solid #eee;transition:var(--transition);display:flex;flex-direction:column;align-items:center;padding:20px 12px 16px;">
+      <img src="assets/accessories/Curl-XP3-1-web.png" alt="Headsets" style="height:90px;object-fit:contain;margin-bottom:10px;">
+      <span style="font-size:12px;font-weight:600;text-align:center;">PTT Headsets</span>
+    </a>
+    <a href="accessories.html" style="background:#fff;border-radius:var(--card-radius);overflow:hidden;border:1px solid #eee;transition:var(--transition);display:flex;flex-direction:column;align-items:center;padding:20px 12px 16px;">
+      <img src="assets/accessories/4000x4000_XP8_Holster_Device_BACK_1_2048x.webp" alt="Mounts" style="height:90px;object-fit:contain;margin-bottom:10px;">
+      <span style="font-size:12px;font-weight:600;text-align:center;">Holders &amp; Mounts</span>
+    </a>
+  </div>
+</div>
+
+<!-- ══ CARRIER PARTNERS ══ -->
+<div class="carrier-strip" style="border-top:1px solid #eee;border-bottom:1px solid #eee;">
+  <div class="carrier-strip-inner">
+    <h2>Certified Carrier Partners</h2>
+    <p>Sonim devices are certified and available on major carrier networks worldwide</p>
+    <div class="carrier-logos">
+      <img src="assets/lifestyle/ATT_black.png" alt="AT&amp;T" style="height:36px;">
+      <img src="assets/lifestyle/Firstnet_logo_black.png" alt="FirstNet" style="height:36px;">
+      <img src="assets/lifestyle/Sonim_Carrier_Icons_4-02.svg" alt="T-Mobile" style="height:34px;">
+      <img src="assets/lifestyle/Sonim_Carrier_Icons_4-01.svg" alt="Verizon" style="height:34px;">
+      <img src="assets/lifestyle/Sonim_Carrier_Icons_4-03.svg" alt="Carrier" style="height:34px;">
+      <img src="assets/lifestyle/Sonim_Carrier_Icons_4-04.svg" alt="Carrier" style="height:34px;">
+      <img src="assets/lifestyle/Sonim_Carrier_Icons_4-05.svg" alt="Carrier" style="height:34px;">
+      <img src="assets/lifestyle/Sonim_Carrier_Icons_4-06.svg" alt="Carrier" style="height:34px;">
+      <img src="assets/lifestyle/Sonim_Carrier_Icons_4-08.svg" alt="Carrier" style="height:34px;">
+      <img src="assets/lifestyle/Sonim_Carrier_Icons_4-10.svg" alt="Carrier" style="height:34px;">
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECOND FULL-WIDTH BANNER ══ -->
+<div class="fw-banner">
+  <img src="assets/lifestyle/Facility-Management-colllage.jpg" alt="Sonim devices in the field">
+  <div class="fw-banner-overlay">
+    <div>
+      <h3>SonimWare Enterprise Device Management</h3>
+      <p>Deploy, configure, and manage your entire fleet remotely. Purpose-built MDM for rugged devices.</p>
+      <a href="#" class="btn">Learn More</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MORE PRODUCTS ROW ══ -->
+<div class="section-alt">
+  <div class="section">
+    <h2 class="section-title">More Top-Rated Products</h2>
+    <p class="section-subtitle">Highly rated by enterprise customers worldwide</p>
+    <div class="prod-grid">
+      <div class="prod-card">
+        <div class="prod-card-img"><img src="assets/phones/Sonim_XP10_VZW_Front-v2_web.png" alt="XP10 Verizon"></div>
+        <div class="prod-card-info">
+          <h4>Sonim XP10 for Verizon</h4>
+          <div class="prod-card-stars"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="count">892</span></div>
+          <div class="prod-card-price">$699<span class="cents">99</span></div>
+          <button class="prod-card-btn">Add to Cart</button>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-card-img"><img src="assets/hotspots/Sonim-H500_VZW_2024-10-31-160337_vfsr.png" alt="H500 Verizon"></div>
+        <div class="prod-card-info">
+          <h4>H500 5G Hotspot for Verizon</h4>
+          <div class="prod-card-stars"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="count">189</span></div>
+          <div class="prod-card-price">$299<span class="cents">99</span></div>
+          <button class="prod-card-btn">Add to Cart</button>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-card-img"><img src="assets/phones/XP3plus_Product.png" alt="XP3plus"></div>
+        <div class="prod-card-info">
+          <h4>Sonim XP3plus Flip Phone</h4>
+          <div class="prod-card-stars"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="count">445</span></div>
+          <div class="prod-card-price">$199<span class="cents">99</span></div>
+          <button class="prod-card-btn">Add to Cart</button>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-card-img"><img src="assets/hotspots/Sonim-H700_Telstra_Top.png" alt="H700"></div>
+        <div class="prod-card-info">
+          <h4>H700 5G Mobile Hotspot</h4>
+          <div class="prod-card-stars"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="count">142</span></div>
+          <div class="prod-card-price">$349<span class="cents">99</span></div>
+          <button class="prod-card-btn">Add to Cart</button>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-card-img"><img src="assets/hotspots/ProductLanding_W100.png" alt="USB W100"></div>
+        <div class="prod-card-info">
+          <h4>USB W100 Portable Wi-Fi</h4>
+          <div class="prod-card-stars"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="count">234</span></div>
+          <div class="prod-card-price">$99<span class="cents">99</span></div>
+          <button class="prod-card-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ DISCOUNT BANNER ══ -->
+<div class="discount-banner">
+  <h2>Enterprise Volume Pricing Available</h2>
+  <p>Contact us for fleet deployment discounts, custom configuration, and dedicated account management</p>
+</div>
+
+<!-- ══ CTA BANNER ══ -->
+<div class="cta-banner">
+  <h2>Ready to Equip Your Workforce?</h2>
+  <p>Enterprise pricing, quantity discounts, and bulk ordering available exclusively for business customers.</p>
+  <a href="#">Contact Sonim for Business</a>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer class="ft">
+  <div class="ft-inner">
+    <div>
+      <h4>Sonim Technologies</h4>
+      <a href="#">About Sonim</a>
+      <a href="#">Enterprise Solutions</a>
+      <a href="#">Partner Program</a>
+      <a href="#">News</a>
+      <a href="#">Who We Are</a>
+    </div>
+    <div>
+      <h4>Product Categories</h4>
+      <a href="phones.html">Rugged Phones</a>
+      <a href="hotspots.html">Mobile Hotspots</a>
+      <a href="accessories.html">Accessories</a>
+      <a href="#">SonimWare MDM</a>
+    </div>
+    <div>
+      <h4>Industries We Serve</h4>
+      <a href="#">Public Safety</a>
+      <a href="#">Construction</a>
+      <a href="#">Energy &amp; Utilities</a>
+      <a href="#">Transportation</a>
+      <a href="#">Healthcare</a>
+      <a href="#">Government</a>
+      <a href="#">Manufacturing</a>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <a href="#">Business Support</a>
+      <a href="#">SonimCare Warranty</a>
+      <a href="#">FirstCare Program</a>
+      <a href="#">Contact Sales</a>
+      <a href="#">Returns &amp; Exchanges</a>
+    </div>
+  </div>
+</footer>
+<div class="ft-bottom"><p>&copy; 2026 Sonim Technologies, Inc. All rights reserved. Sonim and the Sonim logo are trademarks of Sonim Technologies.</p></div>
+
+</body>
+</html>
